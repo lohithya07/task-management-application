@@ -25,7 +25,7 @@ TaskFlow is a modern and responsive task management web app built using **HTML, 
 ```bash
 TaskFlow/
 │── index.html
-│── styl.css
+│── style.css
 │── app.js
 │── README.md
 ```
