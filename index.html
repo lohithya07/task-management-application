@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TaskFlow — Stay in the flow.</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ══ AUTH SCREEN ══ -->
+<div id="authScreen" class="screen active">
+
+  <div class="auth-page">
+  <div class="auth-card">
+
+    <div class="auth-logo">
+      <div class="auth-logo-icon">✔</div>
+      <span class="auth-logo-name">Task<span>Flow</span></span>
+    </div>
+
+    <div class="auth-alert" id="authAlert"></div>
+
+    <!-- LOGIN -->
+    <div id="loginForm">
+      <div class="auth-title">Welcome back</div>
+      <div class="auth-sub">Sign in to your TaskFlow account</div>
+
+     <div class="field">
+  <label class="field-label">Email address</label>
+  <input class="field-input" type="email" id="lEmail" placeholder="you@example.com">
+  <div class="field-err" id="lEmailErr"></div>
+</div>
+
+      <div class="field">
+  <label class="field-label">Password</label>
+  <input class="field-input" type="password" id="lPw" placeholder="Password">
+  <div class="field-err" id="lPwErr"></div>
+</div>
+
+<div class="remember-row">
+  <label class="rc">
+    <input type="checkbox" id="remember">
+    Remember me
+  </label>
+</div>
+
+      <button class="auth-btn" id="loginBtn" onclick="doLogin()">Sign In</button>
+
+      <div class="auth-switch">
+        No account? <a onclick="showSignup()">Create one →</a>
+      </div>
+    </div>
+
+    <!-- SIGNUP -->
+    <div id="signupForm" style="display:none">
+      <div class="auth-title">Create account</div>
+      <div class="auth-sub">Join TaskFlow</div>
+
+      <input class="field-input" id="sName" placeholder="Full name">
+<div class="field-err" id="sNameErr"></div>
+
+<input class="field-input" id="sEmail" placeholder="Email">
+<div class="field-err" id="sEmailErr"></div>
+
+<input class="field-input" id="sPw" type="password" placeholder="Password">
+<div class="field-err" id="sPwErr"></div>
+
+<input class="field-input" id="sPw2" type="password" placeholder="Confirm password">
+<div class="field-err" id="sPw2Err"></div>
+
+<button class="auth-btn" id="signupBtn" onclick="doSignup()">Create Account</button>
+
+      <div class="auth-switch">
+        Have an account? <a onclick="showLogin()">Sign in →</a>
+      </div>
+    </div>
+
+    <!-- FORGOT -->
+    <div id="forgotForm" style="display:none">
+      <div class="auth-title">Reset password</div>
+
+<input class="field-input" id="fEmail" placeholder="Email">
+<div class="field-err" id="fEmailErr"></div>
+
+      <button class="auth-btn" onclick="doForgot()">Send Reset Link</button>
+
+      <div class="auth-switch">
+        <a onclick="showLogin()">← Back</a>
+      </div>
+    </div>
+
+    <button class="icon-btn" onclick="toggleTheme()">🌓</button>
+
+  </div>
+  </div>
+
+</div>
+
+<!-- ══ APP SCREEN ══ -->
+<div id="appScreen" class="screen">
+
+<header>
+  <div class="hi">
+    <div class="logo">TaskFlow</div>
+    <div class="hr">
+<button onclick="toggleTheme()">
+  <span id="themeIco">🌓</span>
+</button>
+      <div class="u-wrap">
+          <button id="uBtn" class="u-btn" onclick="toggleDD()">?</button>        <div class="u-drop" id="uDrop">
+          <div id="ddName"></div>
+          <div id="ddEmail"></div>
+          <button onclick="openProfile()">Profile</button>
+          <button onclick="doLogout()">Logout</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <h1 id="heroGreet">Hello</h1>
+   <p id="heroSub"></p>
+  <div class="add-card">
+    <input id="taskInput" placeholder="Add task">
+    <button onclick="addTask()">Add</button>
+  </div>
+  <div class="stats-bar">
+  <div class="sc t">
+    <div class="sn" id="stT">0</div>
+  </div>
+
+  <div class="sc a">
+    <div class="sn" id="stA">0</div>
+  </div>
+
+  <div class="sc d">
+    <div class="sn" id="stD">0</div>
+  </div>
+</div>
+  
+<div id="progWrap" class="prog-wrap">
+  <div class="prog-head">
+    <span id="progPct">0%</span>
+  </div>
+
+  <div class="prog-bar">
+    <div id="progFill" class="prog-fill"></div>
+  </div>
+</div>
+
+  <div id="taskList"></div>
+  <div id="emptyState" class="empty">
+  <h3 id="emptyT">No tasks yet</h3>
+  <p id="emptyS">Add your first task</p>
+</div>
+<div id="hCount" style="display:none">0 tasks</div>
+</main>
+
+</div>
+
+<!-- PROFILE -->
+<div class="overlay" id="profileOverlay">
+  <div class="modal">
+    <h2>Profile</h2>
+
+    <input id="pNameInp">
+    <input id="pEmailInp" disabled>
+    
+    <input id="pOldPw" type="password" placeholder="Old password">
+<input id="pNewPw" type="password" placeholder="New password">
+
+<div id="pAv">🦊</div>
+
+<div id="psT">0</div>
+<div id="psD">0</div>
+<div id="psP">0%</div>
+
+    <button onclick="saveProf()">Save</button>
+    <button onclick="changePw()">Change Password</button>
+    <button onclick="delAccount()">Delete Account</button>
+
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="app.js" defer></script>
+</body>
+</html>
