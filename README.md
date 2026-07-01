@@ -63,3 +63,4 @@ Password: demo123
 ## Author
 
 Built by Lohi
+Here u can go with live project view: https://lohithya07.github.io/task-management-application/
